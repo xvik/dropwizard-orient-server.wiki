@@ -33,3 +33,40 @@ Create `plugins` directory in the configured `files-path` folder.
 Copy plugins from [orient distribution](http://orientdb.com/orientdb-enterprise/) into `plugins` folder and they will be installed on server startup.
 
 Note that it's better to [install lucene plugin as dependency](https://github.com/xvik/dropwizard-orient-server#lucene-plugin), because it will be easier for final delivery.
+
+**IMPORTANT**
+If agent plugin is installed, jmx plugin must be configured like this:
+
+```yaml
+handlers:
+   - clazz: com.orientechnologies.orient.server.handler.OJMXPlugin
+     parameters:
+            - name: enabled
+              value: false
+            - name: profilerManaged
+              value: true
+```
+
+### Manual agent installation
+
+If you have enterprise license and want to include agent into your app distribution (instead of copying it manually on each environment):
+* create libs folder in your project and move agent plugin into it (e.g. orientdb-enterprise-2.0.12\plugins\agent-2.0.12.zip)
+* rename it from .zip to .jar
+* in project add dependency for libs folder. For example, in gradle:
+```groovy
+runtime fileTree(dir: 'libs', include: '*.jar')
+```
+* change  handlers section in config (add agent and change jmx parameters):
+```yaml
+handlers:
+   - clazz: com.orientechnologies.agent.OEnterpriseAgent
+     parameters:
+           - name: license
+             value: '@LICENSE@'
+   - clazz: com.orientechnologies.orient.server.handler.OJMXPlugin
+     parameters:
+           - name: enabled
+             value: false
+           - name: profilerManaged
+             value: true
+```
