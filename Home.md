@@ -1,1 +1,2 @@
-Welcome to the dropwizard-orient-server wiki!
+* [Orient plugins info](https://github.com/xvik/dropwizard-orient-server/wiki/Orient-plugins)
+* [Installing enterprise edition features](https://github.com/xvik/dropwizard-orient-server/wiki/Enterprise-edition)
