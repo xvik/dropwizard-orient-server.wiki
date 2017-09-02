@@ -5,7 +5,7 @@ Since 2.1.0 (bundle version)
 [Orient ssl guide](https://orientdb.com/docs/2.2/Using-SSL-with-OrientDB.html) describes that: 
 
 * ssl could be configured for binary protocol and https for http.
-* ssl is configured using custom socket (may be the same for both binary and http)
+* ssl is configured using custom socket (may be the same for both binary and http listeners)
 * both secured and not secured listeners could co-exist 
 
 Example ssl only configuration:
@@ -46,11 +46,9 @@ Mixed configuration:
         - name: ssl
           implementation: com.orientechnologies.orient.server.network.OServerTLSSocketFactory
           parameters:
-            - network.ssl.clientAuth: false
             - network.ssl.keyStore: 'path/to/example.keystore'
             - network.ssl.keyStorePassword: example
-            - network.ssl.trustStore: 'path/to/example.keystore'
-            - network.ssl.trustStorePassword: example
+
       protocols:
         - binary: com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary
         - http: com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb
