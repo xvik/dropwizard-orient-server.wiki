@@ -32,7 +32,7 @@ Example ssl only configuration:
         - protocol: http
           ipAddress: 0.0.0.0
           portRange: 2480-2490
-          socket: http
+          socket: ssl
           ...
 ```
 
@@ -104,11 +104,11 @@ Orient info servlet shows all configured ports and highlights secured ports:
 If multiple http listeners defined, bundle will install studio only in one of them:
 
 * Prefer https listener
-* If no secured listener found, use the first http listener
+* If no secure listener found, use the first http listener
 
-When studio /orient/studio alias will lead to https studio version (assuming https listener registered).
+/orient/studio alias will lead to https studio version (assuming https listener registered).
 
-Dropwizard admin context ssl configuration is not counted (can't be), so alias will always propertly redirect to studio.
+Dropwizard admin context ssl configuration is not counted (can't be), so alias will always properly redirect to the studio. For example, if admin context use https and orient is using http, then `https://localhost:8444/orient/studio will redirect to http url like `http://localhost:2480/studio` (opposite case is also possible).
 
 ## Auto SSL configuration
 
@@ -127,7 +127,7 @@ server:
         validatePeers: false
 ```
 
-And `auto-ssl` option is enabled (and no ssl manual configured for orient):
+And `auto-ssl` option is enabled (and no ssl manually configured for orient):
 
 ```yaml
 orient-server:
@@ -169,4 +169,4 @@ Auto ssl option may be useful for dev environments to check something quickly. T
   - if at least one listener already use ssl
   - if dropwizard https connector specifies keystore providers (orient does not support providers configuration)
 * All configured listeners are changed to use ssl, so it is impossible to specify additional not secured listener when auto ssl enabled
-* Default ports change for binray protocol and orient client ssl enabling could be confusing
+* Default ports change for bianray protocol and orient client ssl enabling could be confusing
