@@ -1,3 +1,7 @@
+**NOTE**: all documentation [was moved](http://xvik.github.io/dropwizard-orient-server/)
+
+---
+
 Orient has three distributions:
 * Community edition
 * [Enterprise edition](http://orientdb.com/orientdb-enterprise/)
