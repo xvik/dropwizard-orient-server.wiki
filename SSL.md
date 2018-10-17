@@ -1,3 +1,7 @@
+**NOTE**: all documentation [was moved](http://xvik.github.io/dropwizard-orient-server/)
+
+---
+
 Since 2.1.0 (bundle version)
 
 ## Orient configuration
