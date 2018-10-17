@@ -1,3 +1,6 @@
+NOTE: all documentation [was moved](http://xvik.github.io/dropwizard-orient-server/)
+
+
 Orient has some plugins by default (mail, backup, jmx etc) and few external plugins (studio, lucene, etc).
 With usual orient server, external plugins are simply put into $DISTRIBUTION_HOME/plugins folder. Orient monitors this folder and install plugins. If plugin contains only static files (studio, workbench) it is registered as virtual folder in server. If plugin requires integration, it is registered as handler.
 
