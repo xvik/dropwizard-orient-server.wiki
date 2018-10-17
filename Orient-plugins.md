@@ -1,4 +1,5 @@
-NOTE: all documentation [was moved](http://xvik.github.io/dropwizard-orient-server/)
+**NOTE**: all documentation [was moved](http://xvik.github.io/dropwizard-orient-server/)
+
 
 
 Orient has some plugins by default (mail, backup, jmx etc) and few external plugins (studio, lucene, etc).
